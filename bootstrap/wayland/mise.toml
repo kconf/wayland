@@ -1,7 +1,6 @@
 [bootstrap.packages]
 # Wayland utilities
 "pacman:wl-clipboard" = "latest"
-"pacman:dunst" = "latest"
 "pacman:uwsm" = "latest"
 "pacman:qt5-wayland" = "latest"
 

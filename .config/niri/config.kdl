@@ -307,3 +307,4 @@ binds {
     Mod+P { screenshot; }
     Mod+Alt+P { screenshot-window; }
 }
+include "dms/windowrules.kdl"
