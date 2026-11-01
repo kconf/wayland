@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 
-wms=("niri" "hyprland")
+wms=("niri" "hyprland" "umbriel")
 chosen=$(printf "%s\n" "${wms[@]}" | fzf --prompt="󰣇 Select Session: " --height 40% --reverse)
 
 [[ -z "$chosen" ]] && { echo "No selection. Bye!"; exit 0; }
@@ -19,6 +19,11 @@ case "$chosen" in
   niri)
     # niri 也有很棒的 session 支持
     exec niri-session
+    ;;
+
+  umbriel)
+    # 使用 Umbriel 提供的原生 systemd 会话启动器
+    exec start-umbriel
     ;;
 
   *)

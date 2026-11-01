@@ -4,8 +4,12 @@
 "pacman:uwsm" = "latest"
 "pacman:qt5-wayland" = "latest"
 
-# Desktop shell
-"pacman:dms-shell" = "latest"
+# Dux desktop suite
+"pacman:dux-shell" = "latest"
+"pacman:dux-gop" = "latest"
+
+# Noctalia desktop shell
+"pacman:noctalia" = "latest"
 
 # Window managers and their dependencies
 "pacman:hyprland" = "latest"
@@ -14,14 +18,30 @@
 "pacman:xwayland-satellite" = "latest"
 
 [tasks.bootstrap]
-description = "Install sway-scroll and enable DMS for graphical sessions"
+description = "Install AUR Wayland packages and enable Dux Shell sessions"
 run = '''
 #!/usr/bin/env bash
 set -euo pipefail
 
-systemctl --user enable dms.service
+wayland_aur_packages=(
+  dux-files-bin
+  dux-calendar-bin
+  dux-search-bin
+  umbriel-git
+)
 
-if systemctl --user is-active --quiet graphical-session.target; then
-  systemctl --user start dms.service
+command -v paru >/dev/null || {
+  echo "error: paru is required to install Wayland AUR packages" >&2
+  exit 1
+}
+
+paru --sync --needed "${wayland_aur_packages[@]}"
+
+dms systemd enable --compositor niri
+dms systemd enable --compositor hyprland
+
+if systemctl --user is-active --quiet niri.service || \
+   systemctl --user is-active --quiet hyprland-session.target; then
+  dms systemd start
 fi
 '''
