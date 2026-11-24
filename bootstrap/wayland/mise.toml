@@ -23,9 +23,7 @@ run = '''
 set -euo pipefail
 
 wayland_aur_packages=(
-  dux-files-bin
   dux-calendar-bin
-  dux-search-bin
   umbriel-git
 )
 

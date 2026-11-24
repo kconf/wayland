@@ -173,7 +173,7 @@ numlock_toggle = true
 
 # Applications and session
 "Mod+Return" = { action = "spawn ghostty", repeat = false }
-"Mod+E" = { action = "spawn thunar", repeat = false }
+"Mod+E" = { action = "spawn strata", repeat = false }
 "Mod+D" = "spawn noctalia msg panel-toggle launcher"
 "Mod+Q" = { action = "window-close", repeat = false }
 "Mod+Escape" = "session-quit"
